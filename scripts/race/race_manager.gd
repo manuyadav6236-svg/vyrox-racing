@@ -252,7 +252,7 @@ func _process_racing(delta: float) -> void:
 			entry["sort_score"] = float(lap - 1) * _track_length + lap_prog
 
 	# Sort racers descending by sort_score to assign live 1st..8th ranks
-	var sorted := _racers.duplicate()
+	var sorted: Array = _racers.duplicate()
 	sorted.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a["sort_score"] > b["sort_score"])
 	for i in sorted.size():
 		sorted[i]["rank"] = i + 1
@@ -296,13 +296,13 @@ func _on_player_finished() -> void:
 	if player_car != null:
 		player_car.set_controls_enabled(false)
 
-	var standings := _racers.duplicate()
+	var standings: Array = _racers.duplicate()
 	standings.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a["sort_score"] > b["sort_score"])
 
 	var player_rank := 8
 	var formatted: Array[Dictionary] = []
 	for i in standings.size():
-		var s := standings[i]
+		var s: Dictionary = standings[i]
 		var r := i + 1
 		if s["is_player"]:
 			player_rank = r

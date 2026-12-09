@@ -40,8 +40,9 @@ func _ready() -> void:
 	_apply_vehicle_data()
 	_setup_visual_materials()
 
-	if is_player and SaveManager:
-		var cols := SaveManager.get_vehicle_colors(vehicle_data.id, vehicle_data.primary_color, vehicle_data.accent_color)
+	var save_mgr := get_node_or_null("/root/SaveManager")
+	if is_player and save_mgr != null:
+		var cols: Dictionary = save_mgr.get_vehicle_colors(vehicle_data.id, vehicle_data.primary_color, vehicle_data.accent_color)
 		apply_livery_colors(cols["primary"], cols["accent"])
 
 	if vehicle_audio != null:

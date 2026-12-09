@@ -59,7 +59,7 @@ jobs:
       - name: Import Project & Run Headless Godot Verification
         run: |
           "$HOME/godot_bin/godot" --headless --path . --editor --quit
-          "$HOME/godot_bin/godot" --headless --path . --script res://tests/verify_project.gd
+          "$HOME/godot_bin/godot" --headless --path . res://tests/verify_scene.tscn
 
       - name: Export Android APK
         run: |

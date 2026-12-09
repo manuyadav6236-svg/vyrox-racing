@@ -131,7 +131,7 @@ func _build_ui() -> void:
 		lb.text = "%d LAPS" % laps
 		lb.custom_minimum_size = Vector2(105, 42)
 		VyroxUITheme.style_button(lb, VyroxUITheme.NEON_PURPLE)
-		var l_val := laps
+		var l_val: int = int(laps)
 		lb.pressed.connect(func():
 			_selected_laps = l_val
 			_laps_lbl.text = "LAPS: %d" % _selected_laps

@@ -185,7 +185,7 @@ func _build_barriers() -> void:
 			var b1 := p1
 			var t0 := p0 + Vector3.UP * barrier_height
 			var t1 := p1 + Vector3.UP * barrier_height
-			var n := -f0["right"] * side
+			var n: Vector3 = -f0["right"] * side
 
 			if side > 0.0:
 				_add_quad(st, b0, b1, t1, t0, n)

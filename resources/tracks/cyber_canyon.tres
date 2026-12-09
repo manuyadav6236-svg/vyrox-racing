@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="TrackData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/track_data.gd" id="1_tdata"]
+
+[resource]
+script = ExtResource("1_tdata")
+id = "cyber_canyon"
+display_name = "Cyber Canyon Speedway"
+location = "Helios Gorge"
+description = "Blistering high-speed desert canyon circuit under neon sunset skies with long slipstream straights."
+scene_path = "res://scenes/tracks/cyber_canyon_circuit.tscn"
+default_laps = 3
+track_length_meters = 1240
+difficulty_rating = 2
+reward_credits_1st = 7500
+reward_credits_2nd = 4500
+reward_credits_3rd = 2500

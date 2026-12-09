@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="TrackData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/track_data.gd" id="1_tdata"]
+
+[resource]
+script = ExtResource("1_tdata")
+id = "neon_apex"
+display_name = "Neon Apex Circuit"
+location = "Neo Tokyo Bay"
+description = "Floodlit coastal grand prix circuit featuring high-speed straights, sweeping hairpins, and neon grandstands."
+scene_path = "res://scenes/tracks/neon_apex_circuit.tscn"
+default_laps = 3
+track_length_meters = 1180
+difficulty_rating = 1
+reward_credits_1st = 5000
+reward_credits_2nd = 3000
+reward_credits_3rd = 1500

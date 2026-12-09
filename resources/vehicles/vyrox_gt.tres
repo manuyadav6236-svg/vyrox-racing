@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="VehicleData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/vehicle_data.gd" id="1_vdata"]
+
+[resource]
+script = ExtResource("1_vdata")
+id = "vyrox_gt"
+display_name = "VYROX GT-R"
+vehicle_class = 0
+scene_path = "res://scenes/vehicles/vyrox_gt.tscn"
+unlock_cost = 0
+unlocked_by_default = true
+stat_speed = 0.74
+stat_acceleration = 0.72
+stat_handling = 0.78
+stat_nitro = 0.70
+max_speed_kmh = 245.0
+engine_force = 3800.0
+brake_force = 95.0
+reverse_force = 1900.0
+max_steer_angle_deg = 28.0
+steer_speed = 6.5
+drift_grip_factor = 0.74
+normal_grip_factor = 0.96
+nitro_multiplier = 1.48
+nitro_capacity = 100.0
+nitro_burn_rate = 26.0
+nitro_regen_rate = 7.5
+downforce = 48.0
+lean_angle_deg = 0.0
+vehicle_mass = 1320.0
+front_grip_slip = 3.4
+rear_grip_slip = 3.1
+rear_drift_slip = 1.25
+suspension_travel = 0.22
+suspension_stiffness = 44.0
+damping_compression = 0.85
+damping_relaxation = 0.90
+primary_color = Color(0, 0.74902, 1, 1)
+accent_color = Color(0.545098, 0.360784, 0.964706, 1)
+wheel_color = Color(0.11, 0.13, 0.17, 1)

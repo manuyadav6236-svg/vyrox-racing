@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="VehicleData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/vehicle_data.gd" id="1_vdata"]
+
+[resource]
+script = ExtResource("1_vdata")
+id = "vyrox_apex_x"
+display_name = "VYROX APEX-X"
+vehicle_class = 1
+scene_path = "res://scenes/vehicles/vyrox_apex_x.tscn"
+unlock_cost = 4000
+unlocked_by_default = false
+stat_speed = 0.94
+stat_acceleration = 0.88
+stat_handling = 0.84
+stat_nitro = 0.86
+max_speed_kmh = 292.0
+engine_force = 4650.0
+brake_force = 110.0
+reverse_force = 2100.0
+max_steer_angle_deg = 26.0
+steer_speed = 7.0
+drift_grip_factor = 0.72
+normal_grip_factor = 0.98
+nitro_multiplier = 1.56
+nitro_capacity = 115.0
+nitro_burn_rate = 25.0
+nitro_regen_rate = 8.5
+downforce = 68.0
+lean_angle_deg = 0.0
+vehicle_mass = 1240.0
+front_grip_slip = 3.6
+rear_grip_slip = 3.3
+rear_drift_slip = 1.35
+suspension_travel = 0.19
+suspension_stiffness = 50.0
+damping_compression = 0.88
+damping_relaxation = 0.92
+primary_color = Color(0.545098, 0.360784, 0.964706, 1)
+accent_color = Color(1, 0.419608, 0.172549, 1)
+wheel_color = Color(0.08, 0.09, 0.13, 1)

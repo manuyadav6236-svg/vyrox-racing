@@ -1,0 +1,391 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/race_hud.gd" id="1_hud"]
+[ext_resource type="Script" path="res://scripts/ui/touch_action_button.gd" id="2_touch"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_panel"]
+bg_color = Color(0.035, 0.045, 0.095, 0.78)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0.898039, 1, 0.7)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+content_margin_left = 14.0
+content_margin_top = 8.0
+content_margin_right = 14.0
+content_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_nitro_bg"]
+bg_color = Color(0.05, 0.06, 0.12, 0.85)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.545098, 0.360784, 0.964706, 0.75)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_nitro_fill"]
+bg_color = Color(1, 0.419608, 0.172549, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_pause"]
+bg_color = Color(0.04, 0.05, 0.11, 0.94)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.545098, 0.360784, 0.964706, 0.9)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+content_margin_left = 28.0
+content_margin_top = 24.0
+content_margin_right = 28.0
+content_margin_bottom = 24.0
+
+[node name="RaceHUD" type="CanvasLayer"]
+process_mode = 3
+script = ExtResource("1_hud")
+
+[node name="Root" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TopBar" type="Control" parent="Root"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 135.0
+grow_horizontal = 2
+mouse_filter = 2
+
+[node name="TelemetryPanel" type="PanelContainer" parent="Root/TopBar"]
+layout_mode = 1
+offset_left = 20.0
+offset_top = 16.0
+offset_right = 258.0
+offset_bottom = 72.0
+theme_override_styles/panel = SubResource("StyleBox_panel")
+
+[node name="HBox" type="HBoxContainer" parent="Root/TopBar/TelemetryPanel"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="SpeedLabel" type="Label" parent="Root/TopBar/TelemetryPanel/HBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0.898039, 1, 1)
+theme_override_font_sizes/font_size = 26
+text = "000 KM/H"
+
+[node name="GearLabel" type="Label" parent="Root/TopBar/TelemetryPanel/HBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.545098, 0.360784, 0.964706, 1)
+theme_override_font_sizes/font_size = 22
+text = "G1"
+
+[node name="RacePanel" type="PanelContainer" parent="Root/TopBar"]
+layout_mode = 1
+offset_left = 20.0
+offset_top = 80.0
+offset_right = 335.0
+offset_bottom = 128.0
+theme_override_styles/panel = SubResource("StyleBox_panel")
+
+[node name="HBox" type="HBoxContainer" parent="Root/TopBar/RacePanel"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="PosLabel" type="Label" parent="Root/TopBar/RacePanel/HBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.419608, 0.172549, 1)
+theme_override_font_sizes/font_size = 20
+text = "1ST / 8"
+
+[node name="LapLabel" type="Label" parent="Root/TopBar/RacePanel/HBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92, 0.96, 1, 1)
+theme_override_font_sizes/font_size = 18
+text = "LAP 1/3"
+
+[node name="TimerLabel" type="Label" parent="Root/TopBar/RacePanel/HBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0.898039, 1, 1)
+theme_override_font_sizes/font_size = 18
+text = "00:00.00"
+
+[node name="NitroContainer" type="VBoxContainer" parent="Root/TopBar"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -150.0
+offset_top = 16.0
+offset_right = 150.0
+offset_bottom = 64.0
+grow_horizontal = 2
+mouse_filter = 2
+
+[node name="NitroTitle" type="Label" parent="Root/TopBar/NitroContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.9, 1, 0.85)
+theme_override_font_sizes/font_size = 13
+text = "NITRO BOOST"
+horizontal_alignment = 1
+
+[node name="NitroBar" type="ProgressBar" parent="Root/TopBar/NitroContainer"]
+custom_minimum_size = Vector2(300, 18)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBox_nitro_bg")
+theme_override_styles/fill = SubResource("StyleBox_nitro_fill")
+value = 100.0
+show_percentage = false
+
+[node name="DriftBadge" type="Label" parent="Root/TopBar"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -90.0
+offset_top = 68.0
+offset_right = 90.0
+offset_bottom = 96.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 0.419608, 0.172549, 1)
+theme_override_font_sizes/font_size = 20
+text = "DRIFT BOOST"
+horizontal_alignment = 1
+
+[node name="FpsLabel" type="Label" parent="Root/TopBar"]
+layout_mode = 1
+offset_left = 270.0
+offset_top = 24.0
+offset_right = 350.0
+offset_bottom = 52.0
+theme_override_colors/font_color = Color(0.7, 0.8, 0.95, 0.8)
+theme_override_font_sizes/font_size = 14
+text = "60 FPS"
+
+[node name="ActionButtons" type="HBoxContainer" parent="Root/TopBar"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -310.0
+offset_top = 18.0
+offset_right = -22.0
+offset_bottom = 66.0
+grow_horizontal = 0
+theme_override_constants/separation = 10
+alignment = 2
+
+[node name="CamButton" type="Button" parent="Root/TopBar/ActionButtons"]
+custom_minimum_size = Vector2(82, 44)
+layout_mode = 2
+text = "CAM"
+
+[node name="ResetButton" type="Button" parent="Root/TopBar/ActionButtons"]
+custom_minimum_size = Vector2(88, 44)
+layout_mode = 2
+text = "RESET"
+
+[node name="MenuButton" type="Button" parent="Root/TopBar/ActionButtons"]
+custom_minimum_size = Vector2(86, 44)
+layout_mode = 2
+text = "PAUSE"
+
+[node name="CountdownLabel" type="Label" parent="Root"]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -220.0
+offset_top = -100.0
+offset_right = 220.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0.898039, 1, 1)
+theme_override_font_sizes/font_size = 84
+text = "3"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TouchControls" type="Control" parent="Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="BtnLeft" type="PanelContainer" parent="Root/TouchControls"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 28.0
+offset_top = -152.0
+offset_right = 162.0
+offset_bottom = -28.0
+grow_vertical = 0
+script = ExtResource("2_touch")
+action_name = &"steer_left"
+button_text = "◀"
+accent_color = Color(0, 0.898039, 1, 1)
+
+[node name="BtnRight" type="PanelContainer" parent="Root/TouchControls"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 180.0
+offset_top = -152.0
+offset_right = 314.0
+offset_bottom = -28.0
+grow_vertical = 0
+script = ExtResource("2_touch")
+action_name = &"steer_right"
+button_text = "▶"
+accent_color = Color(0, 0.898039, 1, 1)
+
+[node name="BtnNitro" type="PanelContainer" parent="Root/TouchControls"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -316.0
+offset_top = -274.0
+offset_right = -182.0
+offset_bottom = -168.0
+grow_horizontal = 0
+grow_vertical = 0
+script = ExtResource("2_touch")
+action_name = &"nitro"
+button_text = "NITRO"
+accent_color = Color(1, 0.419608, 0.172549, 1)
+
+[node name="BtnDrift" type="PanelContainer" parent="Root/TouchControls"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -164.0
+offset_top = -292.0
+offset_right = -28.0
+offset_bottom = -188.0
+grow_horizontal = 0
+grow_vertical = 0
+script = ExtResource("2_touch")
+action_name = &"drift"
+button_text = "DRIFT"
+accent_color = Color(0.545098, 0.360784, 0.964706, 1)
+
+[node name="BtnBrake" type="PanelContainer" parent="Root/TouchControls"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -316.0
+offset_top = -150.0
+offset_right = -182.0
+offset_bottom = -28.0
+grow_horizontal = 0
+grow_vertical = 0
+script = ExtResource("2_touch")
+action_name = &"brake"
+button_text = "BRAKE"
+accent_color = Color(0.95, 0.25, 0.35, 1)
+
+[node name="BtnGas" type="PanelContainer" parent="Root/TouchControls"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -164.0
+offset_top = -170.0
+offset_right = -28.0
+offset_bottom = -28.0
+grow_horizontal = 0
+grow_vertical = 0
+script = ExtResource("2_touch")
+action_name = &"accelerate"
+button_text = "GAS"
+accent_color = Color(0, 0.898039, 1, 1)
+
+[node name="PauseOverlay" type="ColorRect" parent="Root"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.015, 0.02, 0.05, 0.72)
+
+[node name="Center" type="CenterContainer" parent="Root/PauseOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="Root/PauseOverlay/Center"]
+custom_minimum_size = Vector2(360, 260)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBox_pause")
+
+[node name="VBox" type="VBoxContainer" parent="Root/PauseOverlay/Center/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="Title" type="Label" parent="Root/PauseOverlay/Center/Panel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0.898039, 1, 1)
+theme_override_font_sizes/font_size = 30
+text = "RACE PAUSED"
+horizontal_alignment = 1
+
+[node name="ResumeButton" type="Button" parent="Root/PauseOverlay/Center/Panel/VBox"]
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+text = "RESUME RACE"
+
+[node name="RestartButton" type="Button" parent="Root/PauseOverlay/Center/Panel/VBox"]
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+text = "RESTART RACE"
+
+[node name="MenuButton" type="Button" parent="Root/PauseOverlay/Center/Panel/VBox"]
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+text = "MAIN MENU"

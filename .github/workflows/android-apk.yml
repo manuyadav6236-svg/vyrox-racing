@@ -1,0 +1,84 @@
+name: Build VYROX RACING Android APK
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    env:
+      GODOT_VERSION: "4.3"
+      GODOT_RELEASE: "4.3-stable"
+      GODOT_TEMPLATES_DIR: "${{ runner.home }}/.local/share/godot/export_templates/4.3.stable"
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Download Godot 4.3 Linux & Android Export Templates
+        run: |
+          mkdir -p "$HOME/godot_bin" "$GODOT_TEMPLATES_DIR" "$HOME/.android" "$HOME/.config/godot"
+          curl -fsSL -o /tmp/godot.zip \
+            "https://github.com/godotengine/godot/releases/download/${GODOT_RELEASE}/Godot_v${GODOT_RELEASE}_linux.x86_64.zip"
+          unzip -q /tmp/godot.zip -d "$HOME/godot_bin"
+          mv "$HOME/godot_bin/Godot_v${GODOT_RELEASE}_linux.x86_64" "$HOME/godot_bin/godot"
+          chmod +x "$HOME/godot_bin/godot"
+
+          curl -fsSL -o /tmp/templates.tpz \
+            "https://github.com/godotengine/godot/releases/download/${GODOT_RELEASE}/Godot_v${GODOT_RELEASE}_export_templates.tpz"
+          unzip -q /tmp/templates.tpz -d /tmp/templates_extract
+          mv /tmp/templates_extract/templates/* "$GODOT_TEMPLATES_DIR/"
+
+      - name: Generate Android Debug Keystore & Configure Godot Export Settings
+        run: |
+          keytool -keyalg RSA -genkeypair -alias androiddebugkey \
+            -keypass android -keystore "$HOME/.android/debug.keystore" \
+            -storepass android -dname "CN=Android Debug,O=Android,C=US" \
+            -validity 9999 -deststoretype pkcs12
+
+          cat <<EOF > "$HOME/.config/godot/editor_settings-4.3.tres"
+          [gd_resource type="EditorSettings" format=3]
+
+          [resource]
+          export/android/android_sdk_path = "${ANDROID_HOME}"
+          export/android/debug_keystore = "${HOME}/.android/debug.keystore"
+          export/android/debug_keystore_user = "androiddebugkey"
+          export/android/debug_keystore_pass = "android"
+          EOF
+
+      - name: Import Project & Run Headless Godot Verification
+        run: |
+          "$HOME/godot_bin/godot" --headless --path . --editor --quit
+          "$HOME/godot_bin/godot" --headless --path . --script res://tests/verify_project.gd
+
+      - name: Export Android APK
+        run: |
+          mkdir -p build
+          "$HOME/godot_bin/godot" --headless --path . --export-debug "Android" build/vyrox-racing.apk
+          ls -lh build/vyrox-racing.apk
+
+      - name: Upload APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: vyrox-racing-apk
+          path: build/vyrox-racing.apk
+
+      - name: Publish GitHub Release with APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="v0.1.${{ github.run_number }}"
+          gh release create "$TAG" build/vyrox-racing.apk \
+            --title "VYROX RACING $TAG" \
+            --notes "Automated Godot 4.3 Android APK build (arm64-v8a) for VYROX RACING."

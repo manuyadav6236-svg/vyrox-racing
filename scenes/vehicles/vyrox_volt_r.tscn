@@ -1,0 +1,258 @@
+[gd_scene load_steps=27 format=3]
+
+[ext_resource type="Script" path="res://scripts/vehicle/vehicle_controller.gd" id="1_ctrl"]
+[ext_resource type="Resource" path="res://resources/vehicles/vyrox_volt_r.tres" id="2_data"]
+[ext_resource type="Script" path="res://scripts/vehicle/player_input_driver.gd" id="3_pinput"]
+[ext_resource type="Script" path="res://scripts/vehicle/nitro_system.gd" id="4_nitro"]
+[ext_resource type="Script" path="res://scripts/vehicle/drift_system.gd" id="5_drift"]
+[ext_resource type="Script" path="res://scripts/vehicle/vehicle_audio.gd" id="6_audio"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_chassis"]
+size = Vector3(0.92, 0.78, 2.35)
+
+[sub_resource type="StandardMaterial3D" id="Mat_tire"]
+albedo_color = Color(0.07, 0.08, 0.1, 1)
+roughness = 0.85
+
+[sub_resource type="CylinderMesh" id="Mesh_bike_wheel"]
+material = SubResource("Mat_tire")
+top_radius = 0.34
+bottom_radius = 0.34
+height = 0.22
+radial_segments = 16
+
+[sub_resource type="StandardMaterial3D" id="Mat_rim"]
+albedo_color = Color(0, 0.9, 1, 1)
+metallic = 0.88
+roughness = 0.2
+emission_enabled = true
+emission = Color(0, 0.85, 1, 1)
+emission_energy_multiplier = 1.2
+
+[sub_resource type="CylinderMesh" id="Mesh_bike_rim"]
+material = SubResource("Mat_rim")
+top_radius = 0.22
+bottom_radius = 0.22
+height = 0.23
+radial_segments = 12
+
+[sub_resource type="StandardMaterial3D" id="Mat_fairing"]
+albedo_color = Color(1, 0.42, 0.17, 1)
+metallic = 0.72
+roughness = 0.22
+
+[sub_resource type="BoxMesh" id="Mesh_fairing"]
+material = SubResource("Mat_fairing")
+size = Vector3(0.56, 0.52, 1.85)
+
+[sub_resource type="StandardMaterial3D" id="Mat_canopy"]
+albedo_color = Color(0.04, 0.05, 0.1, 1)
+metallic = 0.9
+roughness = 0.12
+
+[sub_resource type="BoxMesh" id="Mesh_canopy"]
+material = SubResource("Mat_canopy")
+size = Vector3(0.46, 0.36, 0.95)
+
+[sub_resource type="StandardMaterial3D" id="Mat_neon"]
+albedo_color = Color(0, 0.9, 1, 1)
+emission_enabled = true
+emission = Color(0, 0.9, 1, 1)
+emission_energy_multiplier = 2.6
+
+[sub_resource type="BoxMesh" id="Mesh_neon_strip"]
+material = SubResource("Mat_neon")
+size = Vector3(0.58, 0.06, 1.55)
+
+[sub_resource type="BoxMesh" id="Mesh_headlight"]
+material = SubResource("Mat_neon")
+size = Vector3(0.42, 0.12, 0.08)
+
+[sub_resource type="StandardMaterial3D" id="Mat_tail"]
+albedo_color = Color(1, 0.12, 0.2, 1)
+emission_enabled = true
+emission = Color(1, 0.12, 0.2, 1)
+emission_energy_multiplier = 1.8
+
+[sub_resource type="BoxMesh" id="Mesh_tail"]
+material = SubResource("Mat_tail")
+size = Vector3(0.38, 0.1, 0.08)
+
+[sub_resource type="StandardMaterial3D" id="Mat_nitro_flame"]
+albedo_color = Color(0, 0.88, 1, 1)
+emission_enabled = true
+emission = Color(0, 0.88, 1, 1)
+emission_energy_multiplier = 4.6
+
+[sub_resource type="CylinderMesh" id="Mesh_flame"]
+material = SubResource("Mat_nitro_flame")
+top_radius = 0.02
+bottom_radius = 0.13
+height = 0.85
+radial_segments = 10
+
+[sub_resource type="ParticleProcessMaterial" id="PMat_nitro"]
+direction = Vector3(0, 0, -1)
+spread = 8.0
+initial_velocity_min = 6.0
+initial_velocity_max = 11.0
+gravity = Vector3(0, 0, 0)
+scale_min = 0.45
+scale_max = 1.0
+
+[sub_resource type="StandardMaterial3D" id="Mat_particle_smoke"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0.8, 0.85, 0.95, 0.42)
+
+[sub_resource type="SphereMesh" id="Mesh_particle"]
+material = SubResource("Mat_particle_smoke")
+radius = 0.14
+height = 0.28
+radial_segments = 8
+rings = 4
+
+[sub_resource type="ParticleProcessMaterial" id="PMat_smoke"]
+direction = Vector3(0, 0.4, -1)
+spread = 20.0
+initial_velocity_min = 1.5
+initial_velocity_max = 3.2
+gravity = Vector3(0, 0.6, 0)
+scale_min = 0.6
+scale_max = 1.5
+
+[node name="VyroxVoltR" type="VehicleBody3D"]
+mass = 680.0
+center_of_mass_mode = 1
+center_of_mass = Vector3(0, -0.35, 0.05)
+script = ExtResource("1_ctrl")
+vehicle_data = ExtResource("2_data")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.56, 0)
+shape = SubResource("BoxShape3D_chassis")
+
+[node name="InputDriver" type="Node" parent="."]
+script = ExtResource("3_pinput")
+
+[node name="NitroSystem" type="Node" parent="."]
+script = ExtResource("4_nitro")
+
+[node name="DriftSystem" type="Node" parent="."]
+script = ExtResource("5_drift")
+
+[node name="VehicleAudio" type="Node" parent="."]
+script = ExtResource("6_audio")
+
+[node name="WheelFL" type="VehicleWheel3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.48, 0.36, 0.92)
+use_as_steering = true
+wheel_roll_influence = 0.1
+wheel_radius = 0.34
+wheel_rest_length = 0.14
+wheel_friction_slip = 3.7
+suspension_travel = 0.2
+suspension_stiffness = 46.0
+suspension_max_force = 12000.0
+damping_compression = 0.85
+damping_relaxation = 0.9
+
+[node name="WheelFR" type="VehicleWheel3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.48, 0.36, 0.92)
+use_as_steering = true
+wheel_roll_influence = 0.1
+wheel_radius = 0.34
+wheel_rest_length = 0.14
+wheel_friction_slip = 3.7
+suspension_travel = 0.2
+suspension_stiffness = 46.0
+suspension_max_force = 12000.0
+damping_compression = 0.85
+damping_relaxation = 0.9
+
+[node name="WheelRL" type="VehicleWheel3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.48, 0.36, -0.92)
+use_as_traction = true
+wheel_roll_influence = 0.1
+wheel_radius = 0.34
+wheel_rest_length = 0.14
+wheel_friction_slip = 3.4
+suspension_travel = 0.2
+suspension_stiffness = 46.0
+suspension_max_force = 12000.0
+damping_compression = 0.85
+damping_relaxation = 0.9
+
+[node name="WheelRR" type="VehicleWheel3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.48, 0.36, -0.92)
+use_as_traction = true
+wheel_roll_influence = 0.1
+wheel_radius = 0.34
+wheel_rest_length = 0.14
+wheel_friction_slip = 3.4
+suspension_travel = 0.2
+suspension_stiffness = 46.0
+suspension_max_force = 12000.0
+damping_compression = 0.85
+damping_relaxation = 0.9
+
+[node name="VisualRoot" type="Node3D" parent="."]
+
+[node name="FrontTire" type="MeshInstance3D" parent="VisualRoot"]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0, 0.36, 0.96)
+mesh = SubResource("Mesh_bike_wheel")
+
+[node name="FrontRim" type="MeshInstance3D" parent="VisualRoot"]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0, 0.36, 0.96)
+mesh = SubResource("Mesh_bike_rim")
+
+[node name="RearTire" type="MeshInstance3D" parent="VisualRoot"]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0, 0.36, -0.96)
+mesh = SubResource("Mesh_bike_wheel")
+
+[node name="RearRim" type="MeshInstance3D" parent="VisualRoot"]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0, 0.36, -0.96)
+mesh = SubResource("Mesh_bike_rim")
+
+[node name="BikeFairing" type="MeshInstance3D" parent="VisualRoot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0.04)
+mesh = SubResource("Mesh_fairing")
+
+[node name="Windscreen" type="MeshInstance3D" parent="VisualRoot"]
+transform = Transform3D(1, 0, 0, 0, 0.891007, -0.45399, 0, 0.45399, 0.891007, 0, 1.02, 0.45)
+mesh = SubResource("Mesh_canopy")
+
+[node name="NeonStrip" type="MeshInstance3D" parent="VisualRoot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.64, 0.04)
+mesh = SubResource("Mesh_neon_strip")
+
+[node name="Headlights" type="MeshInstance3D" parent="VisualRoot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.78, 0.98)
+mesh = SubResource("Mesh_headlight")
+
+[node name="TailLights" type="MeshInstance3D" parent="VisualRoot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.78, -0.94)
+mesh = SubResource("Mesh_tail")
+
+[node name="NitroFlames" type="Node3D" parent="VisualRoot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.56, -1.1)
+visible = false
+
+[node name="FlameL" type="MeshInstance3D" parent="VisualRoot/NitroFlames"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, -0.42)
+mesh = SubResource("Mesh_flame")
+
+[node name="NitroParticlesL" type="GPUParticles3D" parent="VisualRoot/NitroFlames"]
+emitting = false
+amount = 20
+lifetime = 0.25
+process_material = SubResource("PMat_nitro")
+draw_pass_1 = SubResource("Mesh_particle")
+
+[node name="DriftParticlesL" type="GPUParticles3D" parent="VisualRoot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, -1.1)
+emitting = false
+amount = 16
+lifetime = 0.4
+process_material = SubResource("PMat_smoke")
+draw_pass_1 = SubResource("Mesh_particle")

@@ -4,20 +4,31 @@ extends Node3D
 ## asphalt road ribbon, edge curbs, solid BoxShape3D safety barriers,
 ## start/finish gantry, tiered grandstands, MultiMesh spectators, and floodlights.
 
-@export var race_path: Path3D
+@export var race_path_node: NodePath = ^"../RacePath"
 @export var road_width: float = 24.0
 @export var segments: int = 200
 @export var barrier_height: float = 1.7
 @export var barrier_offset_extra: float = 1.4
 
+var race_path: Path3D
 var _track_length: float = 1000.0
 
+func _resolve_race_path() -> Path3D:
+	if race_path != null and is_instance_valid(race_path):
+		return race_path
+	if not race_path_node.is_empty():
+		race_path = get_node_or_null(race_path_node) as Path3D
+	if race_path == null and get_parent() != null:
+		race_path = get_parent().get_node_or_null("RacePath") as Path3D
+	return race_path
+
 func build_circuit() -> void:
-	if race_path == null or race_path.curve == null:
+	var rp := _resolve_race_path()
+	if rp == null or rp.curve == null:
 		push_error("CircuitBuilder: race_path or curve is missing.")
 		return
 
-	_track_length = maxf(race_path.curve.get_baked_length(), 10.0)
+	_track_length = maxf(rp.curve.get_baked_length(), 10.0)
 	_build_road_surface()
 	_build_barriers()
 	_build_start_finish_gantry()
@@ -25,7 +36,8 @@ func build_circuit() -> void:
 
 func get_grid_transforms(count: int = 8) -> Array[Transform3D]:
 	var transforms: Array[Transform3D] = []
-	if race_path == null or race_path.curve == null:
+	var rp := _resolve_race_path()
+	if rp == null or rp.curve == null:
 		return transforms
 
 	var curve := race_path.curve

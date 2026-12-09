@@ -76,7 +76,7 @@ curve = SubResource("Curve3D_race")
 
 [node name="CircuitBuilder" type="Node3D" parent="."]
 script = ExtResource("4_cbuilder")
-race_path = NodePath("../RacePath")
+race_path_node = NodePath("../RacePath")
 road_width = 25.0
 
 [node name="Racers" type="Node3D" parent="."]

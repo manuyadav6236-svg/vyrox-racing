@@ -39,7 +39,8 @@ func _ready() -> void:
 			var racers_node := inst.get_node_or_null("Racers")
 			if racers_node == null or racers_node.get_child_count() != 8:
 				errors.append("Track %s did not spawn 8 racers" % t.id)
-			inst.queue_free()
+			remove_child(inst)
+			inst.free()
 
 	# 4. Verify UI scenes load cleanly
 	var ui_scenes: Array[String] = [
